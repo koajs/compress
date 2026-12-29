@@ -14,6 +14,12 @@ updates:
       npm-deps:
         patterns:
           - '*'
+    # newer majors bring glob and minimatch versions with open advisories
+    ignore:
+      - dependency-name: 'jest'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'c8'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: 'github-actions'
     directory: '/'
     schedule:
