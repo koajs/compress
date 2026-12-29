@@ -14,11 +14,14 @@ updates:
       npm-deps:
         patterns:
           - '*'
-    # newer majors bring glob and minimatch versions with open advisories
+    # jest, c8: newer majors bring glob and minimatch versions with open advisories
+    # compressible: 3.0.0 is an ES module without a default export
     ignore:
       - dependency-name: 'jest'
         update-types: ['version-update:semver-major']
       - dependency-name: 'c8'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'compressible'
         update-types: ['version-update:semver-major']
   - package-ecosystem: 'github-actions'
     directory: '/'
